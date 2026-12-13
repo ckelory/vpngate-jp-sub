@@ -1,0 +1,62 @@
+name: update-jp-nodes
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-jp-nodes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # The 3-hour schedule and a manual run both publish from main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build Japan node provider
+        run: python3 scripts/build_jp_provider.py --require-ip-check --top-n 15
+
+      - name: Validate generated YAML
+        run: |
+          pip install pyyaml
+          python3 - <<'PY'
+          import yaml
+          d = yaml.safe_load(open("vpngate-jp-nodes.yaml", encoding="utf-8"))
+          px = d["proxies"]
+          assert isinstance(px, list) and len(px) > 0, "no nodes"
+          names = [p["name"] for p in px]
+          assert len(set(names)) == len(names), "duplicate names"
+          for p in px:
+              assert p["type"] == "openvpn" and p["proto"] == "tcp", p["name"]
+              assert p["dialer-proxy"] == "前置", p["name"]
+              assert "pubvpn" not in p["name"], "relay node present: " + p["name"]
+              assert p["name"].strip(), "empty name"
+          print("OK: %d nodes" % len(px))
+          for n in names: print(" -", n)
+          PY
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vpngate-jp-nodes.yaml
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore: refresh JP nodes $(date -u +%FT%TZ)"
+            git push origin HEAD:main
+          fi
