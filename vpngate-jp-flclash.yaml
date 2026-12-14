@@ -1,0 +1,89 @@
+# vpngate-jp-flclash.yaml - FlClash / Clash Verge Rev / Mihomo >= 1.19.34
+# 链路：设备 -> 你的机场节点(前置) -> 日本家宽节点(VPN Gate 志愿者) -> 网站
+# 只需改一处：把 proxy-providers.airport.url 换成你自己的机场订阅链接。
+# 注意：改完后的文件含你的订阅链接，不要上传到公开仓库。
+# 家宽节点列表由 GitHub Actions 每 3 小时更新，客户端每 3 小时拉一次。
+# 总出口：家宽出口全灭时会降级走「前置」(机场出口，不再是日本家宽)；
+# 做注册/登录这类怕换 IP 的事，请手动选「家宽出口」，别用「总出口」。
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  # 解析走「总出口」，和流量同一条链路：有家宽节点时从日本解析，家宽全灭时从机场解析。
+  nameserver:
+    - https://8.8.8.8/dns-query#总出口
+    - https://1.1.1.1/dns-query#总出口
+  default-nameserver:
+    - 223.5.5.5
+  # 机场/前置节点的域名走直连解析，避免 DNS 经代理组自己先死锁
+  proxy-server-nameserver:
+    - 223.5.5.5
+
+proxy-providers:
+  airport:
+    type: http
+    url: "<把这里替换成你的机场订阅链接>"
+    interval: 86400
+    path: ./airport.yaml
+    health-check:
+      enable: true
+      url: "https://1.1.1.1/cdn-cgi/trace"
+      expected-status: 200
+      interval: 180
+  vpngate_jp:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/ckelory/vpngate-jp-sub@main/vpngate-jp-nodes.yaml"
+    interval: 10800
+    path: ./vpngate-jp-nodes.yaml
+    health-check:
+      enable: true
+      url: "https://1.1.1.1/cdn-cgi/trace"
+      expected-status: 200
+      interval: 180
+
+proxy-groups:
+  - name: "前置"
+    type: url-test
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 180
+    tolerance: 80
+    lazy: false
+    use:
+      - airport
+  - name: "家宽出口"
+    type: url-test
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 180
+    tolerance: 80
+    lazy: false
+    use:
+      - vpngate_jp
+  - name: "总出口"
+    type: fallback
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 180
+    lazy: false
+    proxies:
+      - "家宽出口"
+      - "前置"
+      - REJECT
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "总出口"
+      - "家宽出口"
+      - "前置"
+
+rules:
+  - MATCH,节点选择
