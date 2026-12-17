@@ -2,10 +2,10 @@
 # Japan VPN Gate OpenVPN (TCP) nodes, chained behind group "前置" (airport).
 # Do not edit by hand; regenerated every 3h by GitHub Actions.
 proxies:
-  - name: "JP-01-vpn902538745-f139"
+  - name: "JP-01-vpn487722457-6008"
     type: openvpn
-    server: 222.11.3.103
-    port: 1237
+    server: 180.53.106.100
+    port: 1778
     proto: tcp
     udp: false
     username: "vpn"
@@ -94,10 +94,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-02-vpn744556868-b730"
+  - name: "JP-02-laud-6f4d"
     type: openvpn
-    server: 218.129.162.37
-    port: 1494
+    server: 115.179.206.241
+    port: 443
     proto: tcp
     udp: false
     username: "vpn"
@@ -186,10 +186,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-03-vpn433964826-f862"
+  - name: "JP-03-vpn617491321-b922"
     type: openvpn
-    server: 126.57.221.221
-    port: 1316
+    server: 60.34.188.108
+    port: 1931
     proto: tcp
     udp: false
     username: "vpn"
@@ -278,10 +278,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-04-vpn590642806-2f18"
+  - name: "JP-04-vpn492098027-0803"
     type: openvpn
-    server: 114.190.119.231
-    port: 1918
+    server: 203.145.125.82
+    port: 1439
     proto: tcp
     udp: false
     username: "vpn"
@@ -370,10 +370,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-05-vpn390088297-0dde"
+  - name: "JP-11-vpn480912598-9929"
     type: openvpn
-    server: 114.181.31.212
-    port: 995
+    server: 123.0.77.229
+    port: 1613
     proto: tcp
     udp: false
     username: "vpn"
@@ -462,10 +462,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-06-vpn244638209-4969"
+  - name: "JP-12-vpn528768743-3365"
     type: openvpn
-    server: 180.147.164.95
-    port: 1942
+    server: 112.68.252.129
+    port: 1205
     proto: tcp
     udp: false
     username: "vpn"
@@ -554,10 +554,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-07-vpn556011731-9a50"
+  - name: "JP-13-vpn953960224-48fa"
     type: openvpn
-    server: 126.61.225.157
-    port: 1335
+    server: 106.173.94.75
+    port: 1223
     proto: tcp
     udp: false
     username: "vpn"
@@ -646,10 +646,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-08-vpn995608264-32eb"
+  - name: "JP-14-vpn262831086-12d0"
     type: openvpn
-    server: 126.84.94.179
-    port: 1987
+    server: 153.151.191.71
+    port: 1510
     proto: tcp
     udp: false
     username: "vpn"
@@ -738,10 +738,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-15-vpn275519280-47a0"
+  - name: "JP-15-vpn526062445-a981"
     type: openvpn
-    server: 122.197.64.42
-    port: 1897
+    server: 60.143.120.123
+    port: 1999
     proto: tcp
     udp: false
     username: "vpn"
@@ -830,10 +830,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-16-vpn778963836-73d1"
+  - name: "JP-16-vpn521662939-b0c5"
     type: openvpn
-    server: 119.173.200.77
-    port: 1678
+    server: 180.197.120.123
+    port: 1393
     proto: tcp
     udp: false
     username: "vpn"
@@ -922,10 +922,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-17-vpn181361369-b08d"
+  - name: "JP-17-vpn309430266-aeb1"
     type: openvpn
-    server: 210.250.96.123
-    port: 1366
+    server: 153.174.22.211
+    port: 1394
     proto: tcp
     udp: false
     username: "vpn"
@@ -1014,10 +1014,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-18-vpn234562063-919b"
+  - name: "JP-18-vpn754737646-f837"
     type: openvpn
-    server: 219.62.40.77
-    port: 1310
+    server: 60.134.102.100
+    port: 1543
     proto: tcp
     udp: false
     username: "vpn"
@@ -1106,10 +1106,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-19-vpn202454632-854d"
+  - name: "JP-19-vpn821863781-fd2d"
     type: openvpn
-    server: 114.16.232.218
-    port: 1563
+    server: 60.147.198.161
+    port: 1571
     proto: tcp
     udp: false
     username: "vpn"
@@ -1198,10 +1198,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-20-vpn336248120-90be"
+  - name: "JP-20-vpn500578298-a50f"
     type: openvpn
-    server: 106.163.114.156
-    port: 1333
+    server: 118.156.130.103
+    port: 1538
     proto: tcp
     udp: false
     username: "vpn"
@@ -1290,10 +1290,10 @@ proxies:
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
     dialer-proxy: "前置"
-  - name: "JP-21-vpn463146607-312f"
+  - name: "JP-21-vpn789082285-bded"
     type: openvpn
-    server: 60.70.75.133
-    port: 1769
+    server: 114.182.70.143
+    port: 1411
     proto: tcp
     udp: false
     username: "vpn"
